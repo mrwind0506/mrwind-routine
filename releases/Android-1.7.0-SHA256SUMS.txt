@@ -1,0 +1,2 @@
+7310706a0dbdd87c5e2622526ad99eeca75800d7b23aa45e02f4232839246cd7  Mister-Wind-Android-1.7.0.apk
+d1e4ad51eb0e35084f8a5cf2b10a6e9cc3b990509dae998f96f95f7b090fcc12  Mister-Wind-Android-1.7.0-source.zip

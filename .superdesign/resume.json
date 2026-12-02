@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "targets": {
+    "today-dashboard": {
+      "targetKind": "new-ui",
+      "projectId": "ca83a1c9-e0a8-44e2-ad16-7f799334fd8e",
+      "activeDraftId": "585dcf39-9624-41bd-a861-e62130b96552",
+      "designSystemPath": ".superdesign/design-system.md",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/theme.md",
+        ".superdesign/init/layouts.md",
+        "app/src/main/java/com/mstw/misterwind/ui/UiKit.java",
+        "app/src/main/java/com/mstw/misterwind/ui/JournalIconView.java",
+        "app/src/main/java/com/mstw/misterwind/MainActivity.java:212:606"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "ea1a05bf9215e1b81d96169e4d7f0d8e0c8cf01a2c9655c71c7534a3df9b26b8",
+        ".superdesign/init/theme.md": "7f8ea3f4511df32892b39294047ef8c5c45919f34988f933eee08e92c5a9de34",
+        ".superdesign/init/layouts.md": "749f2344d630c3d031d65412cc7c342064bc967ce19db6b87eff45dc9833f403",
+        "app/src/main/java/com/mstw/misterwind/ui/UiKit.java": "0a6b9b5a5028466bdfdb461a3a84e35730814991d9ef997341d6031dd104df75",
+        "app/src/main/java/com/mstw/misterwind/ui/JournalIconView.java": "7e6b2849f1c33de003f05dcb1ad0a30f659afb315aa550c10330a24a918427a9",
+        "app/src/main/java/com/mstw/misterwind/MainActivity.java": "6961e52038869389970cbfd4d4e798ef7f333ce9ce216b7d27b3af02700312d8"
+      },
+      "components": [],
+      "drafts": {
+        "585dcf39-9624-41bd-a861-e62130b96552": {
+          "title": "Remove Monetization Artifacts",
+          "visualDirection": "flat light-journal desktop and mobile responsive dashboard",
+          "currentVersion": 5
+        }
+      },
+      "updatedAt": "2026-10-09T21:05:00+08:00"
+    },
+    "timeline-scheduler": {
+      "targetKind": "new-ui",
+      "projectId": "ca83a1c9-e0a8-44e2-ad16-7f799334fd8e",
+      "activeDraftId": "89634d7a-c4ba-4aaa-be79-dff5c22b6f4d",
+      "sourceTarget": "today-dashboard",
+      "sourceDraftId": "585dcf39-9624-41bd-a861-e62130b96552",
+      "designSystemPath": ".superdesign/design-system.md",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/theme.md",
+        ".superdesign/init/layouts.md",
+        "app/src/main/java/com/mstw/misterwind/ui/UiKit.java",
+        "app/src/main/java/com/mstw/misterwind/ui/JournalIconView.java",
+        "app/src/main/java/com/mstw/misterwind/MainActivity.java:864:1518",
+        "app/src/main/java/com/mstw/misterwind/ui/TimelineDayView.java",
+        "app/src/main/java/com/mstw/misterwind/data/MstwdDatabase.java:510:624",
+        "app/src/main/java/com/mstw/misterwind/model/Event.java"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "ea1a05bf9215e1b81d96169e4d7f0d8e0c8cf01a2c9655c71c7534a3df9b26b8",
+        ".superdesign/init/theme.md": "7f8ea3f4511df32892b39294047ef8c5c45919f34988f933eee08e92c5a9de34",
+        ".superdesign/init/layouts.md": "749f2344d630c3d031d65412cc7c342064bc967ce19db6b87eff45dc9833f403",
+        "app/src/main/java/com/mstw/misterwind/ui/UiKit.java": "0a6b9b5a5028466bdfdb461a3a84e35730814991d9ef997341d6031dd104df75",
+        "app/src/main/java/com/mstw/misterwind/ui/JournalIconView.java": "7e6b2849f1c33de003f05dcb1ad0a30f659afb315aa550c10330a24a918427a9",
+        "app/src/main/java/com/mstw/misterwind/MainActivity.java": "6961e52038869389970cbfd4d4e798ef7f333ce9ce216b7d27b3af02700312d8",
+        "app/src/main/java/com/mstw/misterwind/ui/TimelineDayView.java": "c8a5975154c729c3b98d48ab179dad5c6085fa7a572adf4ececc402043fd4dfb",
+        "app/src/main/java/com/mstw/misterwind/data/MstwdDatabase.java": "5b96142f6368482cd2f8f378cc12fbd1c5370fd0a6228bb0dd75dedb0b645873",
+        "app/src/main/java/com/mstw/misterwind/model/Event.java": "122c42d6b07d4cac4df38baa6f72b9329e9491ebe5781c792df7b9b74ee0c3fe"
+      },
+      "components": [],
+      "drafts": {
+        "58ad6c51-c74d-4ed9-b019-b05f791645c4": {
+          "title": "Mister Wind 时间线排程 - 完整功能版",
+          "visualDirection": "free responsive light-journal timeline scheduler for phone and desktop",
+          "parentDraftId": "585dcf39-9624-41bd-a861-e62130b96552",
+          "currentVersion": 2
+        },
+        "89634d7a-c4ba-4aaa-be79-dff5c22b6f4d": {
+          "title": "Mister Wind 时间线排程 · Android 移动预览",
+          "visualDirection": "Android-first interactive timeline with a collapsible inbox bottom sheet",
+          "parentDraftId": "58ad6c51-c74d-4ed9-b019-b05f791645c4",
+          "currentVersion": 2
+        }
+      },
+      "updatedAt": "2026-10-09T21:05:00+08:00"
+    }
+  }
+}

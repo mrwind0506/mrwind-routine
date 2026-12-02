@@ -1,0 +1,17 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="48dp"
+    android:orientation="horizontal" android:gravity="center_vertical">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/log_notification_title" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end"
+            android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" android:textSize="12sp" />
+        <Chronometer android:id="@+id/log_notification_clock" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:textAppearance="@android:style/TextAppearance.Material.Notification.Title"
+            android:textSize="22sp" android:fontFamily="monospace" />
+    </LinearLayout>
+    <Button android:id="@+id/log_notification_stop" android:layout_width="96dp" android:layout_height="48dp"
+        style="@android:style/Widget.Material.Button.Borderless" android:text="结束专注"
+        android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" android:textSize="13sp"
+        android:contentDescription="结束专注并保存记录" />
+</LinearLayout>

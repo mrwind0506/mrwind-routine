@@ -1,0 +1,9 @@
+{
+  "name": "Mister Wind 时间线",
+  "short_name": "Mister Wind",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F2F4FB",
+  "theme_color": "#5D9874",
+  "lang": "zh-CN"
+}

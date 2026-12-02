@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F2F4FB">
+  <title>Mister Wind · 时间线排程</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="nav-rail" aria-label="主导航">
+      <div class="brand"><span>MW</span><div><strong>Mister Wind</strong><small>把今天过得清楚一点</small></div></div>
+      <button id="navToday">⌂ <span>今天</span></button>
+      <button class="active">◷ <span>时间线排程</span></button>
+      <button id="connectPhone">⇄ <span>连接 Android</span></button>
+      
+      <button id="widgetButton">▣ <span>桌面小组件</span></button>
+      <div class="nav-spacer"></div>
+      <button id="syncButton">↻ <span>立即同步</span></button>
+      <small class="free-note">全部功能免费</small>
+    </nav>
+
+    <aside class="inbox-panel">
+      <div class="panel-title"><div><span class="eyebrow">INBOX</span><h2>✉ 收集箱</h2></div><span id="inboxCount" class="count">0</span></div>
+      <p class="helper">拖到时间线中的具体时间，松手即变成 Todo。</p>
+      <form id="captureForm" class="capture"><input id="captureInput" placeholder="快速记下一件事…" autocomplete="off"><button>＋</button></form>
+      <div id="inboxList" class="inbox-list"></div>
+      <div class="device-note">手机与桌面共享同一排程<br><span id="syncState">已连接本机同步服务</span></div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <button id="todayButton" class="pill">今天</button>
+        <button id="prevButton" class="icon-button" aria-label="前一天">‹</button>
+        <div><h1 id="dateTitle"></h1><p>拖动任务改时间 · 上下手柄改时长</p></div>
+        <button id="nextButton" class="icon-button" aria-label="后一天">›</button>
+        <div class="zoom" aria-label="时间刻度"><button data-scale="15">15m</button><button data-scale="30" class="active">30m</button><button data-scale="60">60m</button></div>
+      </header>
+      <div id="weekStrip" class="week-strip"></div>
+      <section class="paper">
+        <div class="all-day"><span>全天</span><p>没有具体时间的任务保留在收集箱</p></div>
+        <div id="timeline" class="timeline" aria-label="24 小时时间线">
+          <div id="grid" class="time-grid"></div>
+          <div id="ghost" class="drop-ghost" hidden></div>
+          <div id="blocks" class="blocks"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="inspector">
+      <span class="eyebrow">TASK DETAILS</span><h2>任务详情</h2>
+      <div id="emptyInspector" class="empty-inspector">点按一个时间块查看详情</div>
+      <form id="inspectorForm" class="inspector-form" hidden>
+        <label>标题<input id="taskTitle"></label>
+        <div class="two"><label>开始<input id="taskStart" type="time" step="900"></label><label>结束<input id="taskEnd" type="time" step="900"></label></div>
+        <label>备注<textarea id="taskNotes" rows="4"></textarea></label>
+        <div class="actions"><button type="button" id="returnInbox">退回收集箱</button><button class="primary">保存</button></div>
+      </form>
+      <div class="actions"><button type="button" id="completeTask">完成 / 恢复</button><button type="button" id="deleteTask">删除任务</button></div>
+      <div class="sync-card"><strong>☁ 离线优先</strong><p>先保存到本机，再与 Android 合并。冲突按版本与更新时间恢复。</p></div>
+    </aside>
+  </div>
+  <div id="toast" class="toast" hidden><span></span><button>撤销</button></div>
+  <dialog id="connectionDialog"><form method="dialog"><h2>连接 Android 手机</h2><p>手机与电脑连接同一 Wi-Fi。在手机时间轴点“连接电脑”，填写地址及配对码。</p><label>电脑地址<input id="desktopAddress" readonly></label><label>配对码<input id="desktopPairing" readonly></label><p>电脑应用保持运行即可同步；离线改动会保留，下次连接自动重试。</p><button>关闭</button></form></dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

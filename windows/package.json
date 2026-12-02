@@ -1,0 +1,69 @@
+{
+  "name": "mister-wind-windows",
+  "productName": "Mister Wind",
+  "version": "1.0.0",
+  "description": "Windows 11 桌面日程、小组件及免费局域网同步",
+  "author": "Mister Wind",
+  "license": "MIT",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable --x64",
+    "test": "node ../tests/test_windows_sync.mjs && node ../tests/test_widget_ui.mjs && node ../tests/test_desktop_ui.mjs"
+  },
+  "devDependencies": {
+    "electron": "44.7.0",
+    "electron-builder": "^26.0.12",
+    "jsdom": "^27.0.0"
+  },
+  "build": {
+    "appId": "com.mstw.misterwind.desktop",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "*.cjs",
+      "native/**",
+      "assets/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../desktop",
+        "to": "desktop"
+      },
+      {
+        "from": "../sync-server",
+        "to": "sync-server",
+        "filter": [
+          "server.mjs",
+          "package.json"
+        ]
+      },
+      {
+        "from": "native",
+        "to": "native"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "Mister-Wind-${version}-${arch}-setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "Mister-Wind-${version}-${arch}-portable.exe"
+    }
+  }
+}

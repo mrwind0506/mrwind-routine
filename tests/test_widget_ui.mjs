@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {readFile} from 'node:fs/promises';
+const require=createRequire(new URL('../windows/package.json',import.meta.url));
+const {JSDOM}=require(process.env.MW_JSDOM_PATH || 'jsdom');
+const html=await readFile(new URL('../desktop/widget.html',import.meta.url),'utf8');
+const dom=new JSDOM(html,{url:'http://127.0.0.1:8787/widget.html'});
+const {window}=dom;
+Object.defineProperty(globalThis,'navigator',{value:window.navigator,configurable:true});
+Object.assign(globalThis,{window,document:window.document,localStorage:window.localStorage});
+globalThis.addEventListener=window.addEventListener.bind(window);
+window.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};
+window.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
+const originalInterval=globalThis.setInterval;globalThis.setInterval=()=>0;
+const today=new Date();today.setHours(9,0,0,0);
+const tasks=[{taskId:'scheduled',title:'手机同步来的任务',kind:'TODO',startAt:today.getTime(),endAt:today.getTime()+3600000,version:1,updatedAt:1},
+  {taskId:'inbox',title:'未定时间的待办',kind:'TODO',startAt:0,endAt:0,version:1,updatedAt:1}];
+localStorage.setItem('mw.tasks',JSON.stringify(tasks));
+let settings={widgetMode:'agenda',alwaysOnTop:false,locked:false,startOnLogin:false,desktopMode:'floating'};
+const settingsChanges=[];
+window.misterWind={settings:async()=>settings,connection:async()=>({key:'pair-code',addresses:['http://192.168.1.10:8787']}),
+  updateSettings:async patch=>{settingsChanges.push(patch);settings={...settings,...patch};return settings;},openMain:async()=>{},closeWidget:async()=>{},desktopMode:async()=>{}};
+globalThis.misterWind=window.misterWind;
+globalThis.fetch=async(_url,options)=>{const changes=JSON.parse(options.body).changes;
+  for(const {task}of changes){const index=tasks.findIndex(t=>t.taskId===task.taskId);if(index<0)tasks.push(task);else tasks[index]=task;}
+  return {ok:true,json:async()=>({tasks:structuredClone(tasks)})};};
+await import('../desktop/widget.js');
+const flush=()=>new Promise(resolve=>setImmediate(resolve));
+await flush();
+const $=id=>document.querySelector(id);
+assert.equal($('#agendaList .task strong').textContent,'手机同步来的任务');
+assert.equal($('#monthGrid').children.length,42);
+$('[data-mode=todos]').click();assert.equal($('#todosView').hidden,false);assert.equal($('#todoList .task strong').textContent,'未定时间的待办');
+$('#quickInput').value='从桌面小组件新增';$('#quickCapture').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true}));await flush();
+assert.equal($('#todoList').querySelectorAll('.task').length,2);
+$('#agendaList .complete').click();await flush();
+assert.equal(JSON.parse(localStorage.getItem('mw.tasks')).find(t=>t.taskId==='scheduled').completed,true);
+$('#todoList .delete').click();assert.equal($('#deleteDialog').hasAttribute('open'),true);
+$('#cancelDelete').click();assert.ok(!JSON.parse(localStorage.getItem('mw.tasks')).find(t=>t.taskId==='inbox').deletedAt);
+$('#todoList .delete').click();$('#confirmDelete').click();await flush();
+assert.ok(JSON.parse(localStorage.getItem('mw.tasks')).find(t=>t.taskId==='inbox').deletedAt);
+$('#settingsButton').click();await flush();$('#lockPosition').checked=true;$('#lockPosition').dispatchEvent(new window.Event('change'));await flush();
+assert.equal(document.body.classList.contains('locked'),true);assert.ok(settingsChanges.some(p=>p.locked===true));
+$('#connectionButton').click();await flush();assert.equal($('#connectionAddress').value,'http://192.168.1.10:8787');assert.equal($('#pairingKey').value,'pair-code');
+console.log('PASS: widget agenda, 42-day calendar, Todo capture, completion, cancel/confirm deletion, lock settings and phone pairing UI');
+globalThis.setInterval=originalInterval;dom.window.close();

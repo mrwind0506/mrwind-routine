@@ -1,0 +1,9 @@
+<resources>
+    <color name="mw_paper">#F7F8FC</color>
+    <color name="mw_paper_deep">#E2E6F0</color>
+    <color name="mw_ink">#192034</color>
+    <color name="mw_sepia">#566176</color>
+    <color name="mw_sage">#5B6DF6</color>
+    <color name="mw_rust">#F06464</color>
+    <color name="mw_brass">#2FB888</color>
+</resources>

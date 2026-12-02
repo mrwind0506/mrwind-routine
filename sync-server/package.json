@@ -1,0 +1,8 @@
+{
+  "name": "mister-wind-sync",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
